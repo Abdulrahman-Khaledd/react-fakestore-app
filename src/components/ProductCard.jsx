@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export const ProductCard = ({ product }) => {
   return (
     <div className="col-md-4 mb-4 my-2">
@@ -9,7 +11,12 @@ export const ProductCard = ({ product }) => {
           style={{ height: "250px", objectFit: "contain" }}
         />
         <div className="card-body">
-          <h5 className="card-title">{product.title}</h5>
+          <Link
+            to={`/product/${product.id}`}
+            className="text-decoration-none text-dark"
+          >
+            <h5 className="card-title">{product.title}</h5>
+          </Link>
           <p className="card-text text-truncate">{product.description}</p>
           <p className="card-text fw-bold">${product.price}</p>
         </div>
