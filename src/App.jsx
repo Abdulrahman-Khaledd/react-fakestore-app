@@ -1,6 +1,13 @@
 import "./App.css";
 
-import {About, Contact, Footer, Navbar, NotFound, ProductList} from "./components";
+import {
+  About,
+  Contact,
+  Footer,
+  Navbar,
+  NotFound,
+  ProductList,
+} from "./components";
 import { Route, Routes } from "react-router-dom";
 
 function App() {
