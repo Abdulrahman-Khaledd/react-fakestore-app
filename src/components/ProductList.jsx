@@ -14,9 +14,9 @@ export const ProductList = () => {
   }, []);
 
   return (
-    <div className="row">
+    <div className="row mx-auto my-4">
       {products.map((product) => (
-        <ProductCard product={product} />
+        <ProductCard key={product.id} product={product} />
       ))}
     </div>
   );
