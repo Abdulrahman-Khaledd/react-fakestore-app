@@ -1,40 +1,17 @@
-import { useEffect, useState } from "react";
-
 import { ProductCard } from "./";
-import axios from "axios";
+import { ProductContext } from "../context/ProductContext";
+import { useContext } from "react";
 
 export const ProductList = () => {
-  const [products, setProducts] = useState([]);
-  const [categories, setCategories] = useState([]);
-
-  const getProducts = async () => {
-    const { data } = await axios.get("https://fakestoreapi.com/products/");
-    setProducts(data);
-  };
-  const getCategories = async () => {
-    const { data } = await axios.get(
-      "https://fakestoreapi.com/products/categories/"
-    );
-    setCategories(data);
-    console.log(data);
-  };
-
-  const getProductsByCategory = async (category) => {
-    const { data } = await axios.get(
-      `https://fakestoreapi.com/products/category/${category}`
-    );
-    setProducts(data);
-  };
-
-  useEffect(() => {
-    getProducts();
-    getCategories();
-  }, []);
+  const { products, categories, getProductsByCategory, getAllProducts } = useContext(ProductContext);
 
   return (
     <div className="row mx-auto my-4">
       <div className="mb-3 d-flex flex-column flex-md-row gap-2 justify-content-center align-items-md-center">
-        <button className="btn btn-outline-primary me-2" onClick={getProducts}>
+        <button
+          className="btn btn-outline-primary me-2"
+          onClick={getAllProducts}
+        >
           All
         </button>
         {categories.map((cat) => (
