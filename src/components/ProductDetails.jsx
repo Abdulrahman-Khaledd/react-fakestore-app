@@ -1,15 +1,18 @@
 import { useEffect, useState } from "react";
 
+import { ClipLoader } from "react-spinners";
 import axios from "axios";
 import { useParams } from "react-router-dom";
 
 export const ProductDetails = () => {
   const { id } = useParams();
-  const [product, setProduct] = useState({});
+  const [product, setProduct] = useState(null);
   useEffect(() => {
     const getProduct = async () => {
       try {
-        const { data } = axios.get(`https://fakestoreapi.com/products/${id}`);
+        const { data } = await axios.get(
+          `https://fakestoreapi.com/products/${id}`
+        );
         setProduct(data);
       } catch (e) {
         console.log(e);
@@ -18,8 +21,12 @@ export const ProductDetails = () => {
     getProduct();
   }, [id]);
 
-  if(!product){
-    return <p>Loading...</p>
+  if (!product) {
+    return (
+      <div className="d-flex justify-content-center align-items-center vh-100">
+        <ClipLoader color="#0d6efd" size={60} />
+      </div>
+    );
   }
 
   return (
