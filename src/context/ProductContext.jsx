@@ -40,8 +40,11 @@ export const ProductProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    getAllProducts();
-    getCategories();
+    const loadData = async () => {
+      await getAllProducts();
+      await getCategories();
+    };
+    loadData();
   }, []);
 
   return (

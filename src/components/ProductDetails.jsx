@@ -17,7 +17,7 @@ export const ProductDetails = () => {
         );
         setProduct(data);
       } catch (e) {
-        console.log(e);
+        console.error("Error fetching product:", e);
       }
     };
     getProduct();
