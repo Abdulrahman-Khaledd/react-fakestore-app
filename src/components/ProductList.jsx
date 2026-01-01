@@ -1,10 +1,17 @@
+import { ClipLoader } from "react-spinners";
 import { ProductCard } from "./";
 import { ProductContext } from "../context/ProductContext";
 import { useContext } from "react";
 
 export const ProductList = () => {
   const { products, categories, getProductsByCategory, getAllProducts } = useContext(ProductContext);
-
+  if (products.length === 0) {
+    return (
+      <div className="loading-screen d-flex justify-content-center align-items-center">
+        <ClipLoader color="#0d6efd" size={60} />
+      </div>
+    );
+  }
   return (
     <div className="row mx-auto my-4">
       <div className="mb-3 d-flex flex-column flex-md-row gap-2 justify-content-center align-items-md-center">
