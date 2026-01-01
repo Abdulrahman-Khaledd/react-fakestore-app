@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 
 import { ClipLoader } from "react-spinners";
+import { Helmet } from "react-helmet";
 import Swal from "sweetalert2";
 import axios from "axios";
 
@@ -41,6 +42,9 @@ export const ProductDetails = () => {
 
   return (
     <div className="card mb-3 p-3">
+      <Helmet>
+        <title>{product.title} - Product Details</title>
+      </Helmet>
       <div className="row">
         <div className="col-md-4">
           <Link to="/" className="btn btn-outline-secondary mb-4">
